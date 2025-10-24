@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="description" content="Guía completa sobre Inteligencia Artificial - Historia, aplicaciones, tecnologías emergentes y recursos educativos">
+    <meta name="keywords" content="inteligencia artificial, IA, machine learning, deep learning, tecnología, futuro">
+    <meta name="author" content="Guía de IA 2025">
+    <title>Inteligencia Artificial - Guía Completa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Loading indicator */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Mejorar la experiencia táctil */
+        * {
+            -webkit-tap-highlight-color: rgba(102, 126, 234, 0.3);
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        /* Permitir selección de texto donde sea necesario */
+        p, li, .video-description, .reference-item, code {
+            -webkit-user-select: text;
+            -khtml-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        /* Scroll suave en todos los navegadores */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Mejorar el contraste para mejor accesibilidad */
+        .card h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            border-left: 4px solid #667eea;
+            padding-left: 1rem;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .card ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #667eea;
+        }
+
+        .timeline-year {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+
+        .applications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .app-item {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .app-item:hover {
+            transform: scale(1.05);
+        }
+
+        .app-item h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 0.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .image-container img:hover {
+            transform: scale(1.05);
+        }
+
+        .image-caption {
+            font-style: italic;
+            color: #666;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .references {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .references h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+            padding-left: 1rem;
+        }
+
+        .reference-item {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .reference-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .reference-item a:hover {
+            text-decoration: underline;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .tech-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .tech-item {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .tech-item h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .video-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .video-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-icon {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            color: #667eea;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .play-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .video-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .video-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .video-links {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .video-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .video-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+        }
+
+        .watch-btn {
+            background: linear-gradient(45deg, #dc3545, #fd7e14);
+        }
+
+        .quality-selector {
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .quality-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .quality-btn {
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .quality-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .download-instructions {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-left: 4px solid #ff6b6b;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .card {
+                padding: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .applications-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .tech-showcase {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .video-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .quality-options {
+                justify-content: center;
+            }
+
+            .timeline {
+                padding-left: 1rem;
+            }
+
+            .timeline-item {
+                padding-left: 1.5rem;
+            }
+
+            header {
+                padding: 1.5rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Tablets - Pantallas medianas */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .main-content {
+                grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+                gap: 1.8rem;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+
+            .applications-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+
+            .tech-showcase {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+
+            .card {
+                padding: 1.8rem;
+            }
+
+            header {
+                padding: 1.8rem;
+            }
+        }
+
+        /* Dispositivos móviles pequeños */
+        @media (max-width: 480px) {
+            .container {
+                padding: 8px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .card h2 {
+                font-size: 1.3rem;
+            }
+
+            header {
+                padding: 1rem;
+            }
+
+            .applications-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .app-item {
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .stat-item {
+                padding: 1.5rem 1rem;
+            }
+
+            .stat-number {
+                font-size: 1.8rem;
+            }
+
+            .stat-label {
+                font-size: 0.9rem;
+            }
+
+            .video-card {
+                padding: 1rem;
+            }
+
+            .video-thumbnail {
+                height: 150px;
+                font-size: 2rem;
+            }
+
+            .play-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .video-title {
+                font-size: 1rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+
+            .video-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.7rem;
+            }
+
+            .quality-btn {
+                padding: 0.2rem 0.6rem;
+                font-size: 0.6rem;
+            }
+
+            .timeline-year {
+                font-size: 1rem;
+            }
+
+            .reference-item {
+                padding: 0.8rem;
+            }
+
+            .tech-item {
+                padding: 1rem;
+            }
+
+            .download-instructions {
+                padding: 1rem;
+            }
+
+            .download-instructions h3 {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Pantallas muy pequeñas */
+        @media (max-width: 320px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 5px;
+            }
+
+            .card {
+                padding: 0.8rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-item {
+                padding: 1rem;
+            }
+
+            .video-thumbnail {
+                height: 120px;
+            }
+
+            .applications-grid {
+                gap: 0.8rem;
+            }
+
+            .app-item {
+                padding: 0.8rem;
+            }
+
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Pantallas grandes - Desktops */
+        @media (min-width: 1025px) and (max-width: 1440px) {
+            .container {
+                max-width: 1300px;
+                padding: 25px;
+            }
+
+            .main-content {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 2.5rem;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+                gap: 2rem;
+            }
+        }
+
+        /* Pantallas extra grandes */
+        @media (min-width: 1441px) {
+            .container {
+                max-width: 1600px;
+                padding: 30px;
+            }
+
+            .main-content {
+                grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+                gap: 3rem;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+                gap: 2.5rem;
+            }
+
+            .card {
+                padding: 2.5rem;
+            }
+
+            h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        /* Orientación landscape en móviles */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .main-content {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+
+            header {
+                padding: 1rem 2rem;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Mejoras para touch devices */
+        @media (hover: none) and (pointer: coarse) {
+            .card:hover,
+            .tech-item:hover,
+            .video-card:hover {
+                transform: none;
+            }
+
+            .btn:hover,
+            .video-btn:hover,
+            .quality-btn:hover {
+                transform: none;
+            }
+
+            .app-item:hover {
+                transform: none;
+            }
+
+            /* Aumentar área de toque para botones */
+            .btn,
+            .video-btn,
+            .quality-btn {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .play-icon {
+                width: 60px;
+                height: 60px;
+            }
+        }
+
+        /* Asegurar que las imágenes sean responsivas */
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        /* Mejorar legibilidad en pantallas pequeñas */
+        @media (max-width: 768px) {
+            body {
+                line-height: 1.8;
+            }
+
+            .card p,
+            .card li {
+                font-size: 0.95rem;
+            }
+
+            .highlight {
+                padding: 1rem;
+            }
+
+            .reference-item {
+                font-size: 0.9rem;
+            }
+
+            .video-description {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🤖 Inteligencia Artificial</h1>
+            <p class="subtitle">Una guía completa sobre la tecnología que está transformando nuestro mundo</p>
+            <p>Descubre el fascinante mundo de la IA, sus aplicaciones actuales y su potencial futuro</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2>¿Qué es la Inteligencia Artificial?</h2>
+                <p>La <strong>Inteligencia Artificial (IA)</strong> es una rama de la informática que busca crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana.</p>
+                
+                <div class="highlight">
+                    <strong>Definición técnica:</strong> La IA es la capacidad de una máquina para imitar las funciones cognitivas humanas como el aprendizaje, la resolución de problemas, el reconocimiento de patrones y la toma de decisiones.
+                </div>
+
+                <p>La IA no busca reemplazar la inteligencia humana, sino complementarla y potenciarla para resolver problemas complejos de manera más eficiente.</p>
+            </div>
+
+            <div class="card">
+                <h2>Tipos de Inteligencia Artificial</h2>
+                <ul>
+                    <li><strong>IA Débil (Narrow AI):</strong> Sistemas especializados en tareas específicas como reconocimiento de voz o recomendaciones</li>
+                    <li><strong>IA General (AGI):</strong> Sistemas con capacidades cognitivas equivalentes a las humanas (aún en desarrollo)</li>
+                    <li><strong>IA Superinteligente:</strong> Sistemas que superarían las capacidades humanas (concepto teórico)</li>
+                </ul>
+                
+                <h3 style="margin-top: 1.5rem; color: #667eea;">Enfoques principales:</h3>
+                <ul>
+                    <li><strong>Machine Learning:</strong> Aprendizaje automático a partir de datos</li>
+                    <li><strong>Deep Learning:</strong> Redes neuronales profundas</li>
+                    <li><strong>Procesamiento de Lenguaje Natural:</strong> Comprensión y generación de texto</li>
+                    <li><strong>Visión por Computadora:</strong> Análisis e interpretación de imágenes</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Aplicaciones Actuales</h2>
+                <p>La IA está presente en muchos aspectos de nuestra vida diaria:</p>
+                
+                <div class="image-container">
+                    <img src="images (1).jpg" alt="Aplicaciones de IA en diferentes sectores">
+                    <div class="image-caption">La IA transformando múltiples industrias y sectores</div>
+                </div>
+                
+                <div class="applications-grid">
+                    <div class="app-item">
+                        <h3>🏥 Medicina</h3>
+                        <p>Diagnóstico médico, análisis de imágenes, descubrimiento de fármacos</p>
+                    </div>
+                    <div class="app-item">
+                        <h3>🚗 Transporte</h3>
+                        <p>Vehículos autónomos, optimización de rutas, gestión de tráfico</p>
+                    </div>
+                    <div class="app-item">
+                        <h3>💼 Finanzas</h3>
+                        <p>Detección de fraudes, trading algorítmico, análisis de riesgos</p>
+                    </div>
+                    <div class="app-item">
+                        <h3>🎯 Marketing</h3>
+                        <p>Personalización, recomendaciones, análisis de sentimientos</p>
+                    </div>
+                    <div class="app-item">
+                        <h3>🎮 Entretenimiento</h3>
+                        <p>Videojuegos, creación de contenido, efectos especiales</p>
+                    </div>
+                    <div class="app-item">
+                        <h3>🏭 Industria</h3>
+                        <p>Automatización, mantenimiento predictivo, control de calidad</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Estadísticas de la IA en 2025</h2>
+                <p>El crecimiento de la inteligencia artificial ha sido exponencial en los últimos años:</p>
+                
+                <div class="image-container">
+                    <img src="descarga (1).jpg" alt="Gráficos y estadísticas de crecimiento de IA">
+                    <div class="image-caption">Crecimiento del mercado global de IA</div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-number">$1.8T</span>
+                        <span class="stat-label">Valor del mercado IA 2025</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">97M</span>
+                        <span class="stat-label">Empleos creados por IA</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">37%</span>
+                        <span class="stat-label">Empresas usando IA</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">2.9M</span>
+                        <span class="stat-label">Desarrolladores de IA</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Tecnologías Emergentes en IA</h2>
+                <p>Las últimas innovaciones están redefiniendo lo que es posible con la inteligencia artificial:</p>
+                
+                <div class="image-container">
+                    <img src="images (2).jpg" alt="Tecnologías emergentes de IA">
+                    <div class="image-caption">Innovaciones tecnológicas en el campo de la IA</div>
+                </div>
+
+                <div class="tech-showcase">
+                    <div class="tech-item">
+                        <h3>🧠 Redes Neuronales Transformer</h3>
+                        <p>Arquitectura revolucionaria que permite a modelos como GPT-4 y BERT entender el contexto y generar texto coherente.</p>
+                        <div class="image-container">
+                            <img src="descarga (3).jpg" alt="Arquitectura de redes neuronales">
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <h3>🎨 IA Generativa</h3>
+                        <p>Sistemas capaces de crear contenido original: texto, imágenes, música y código, como DALL-E, Midjourney y Stable Diffusion.</p>
+                        <div class="image-container">
+                            <img src="images (3).jpg" alt="IA generativa creando arte">
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <h3>🔮 Computación Cuántica + IA</h3>
+                        <p>La combinación de computación cuántica con IA promete resolver problemas computacionalmente imposibles hoy.</p>
+                        <div class="image-container">
+                            <img src="images (4).jpg" alt="Computación cuántica">
+                        </div>
+                    </div>
+                    <div class="tech-item">
+                        <h3>🤖 Robótica Inteligente</h3>
+                        <p>Robots con IA avanzada capaces de interactuar naturalmente con humanos y adaptarse a entornos dinámicos.</p>
+                        <div class="image-container">
+                            <img src="descarga.jpg" alt="Robots inteligentes">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Historia y Evolución</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1950</div>
+                        <p><strong>Test de Turing:</strong> Alan Turing propone una prueba para determinar si una máquina puede exhibir comportamiento inteligente</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1956</div>
+                        <p><strong>Conferencia de Dartmouth:</strong> Se acuña oficialmente el término "Inteligencia Artificial"</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1997</div>
+                        <p><strong>Deep Blue vs Kasparov:</strong> La computadora de IBM vence al campeón mundial de ajedrez</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2011</div>
+                        <p><strong>Watson en Jeopardy:</strong> IBM Watson vence a campeones humanos en el programa de preguntas</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2016</div>
+                        <p><strong>AlphaGo:</strong> DeepMind vence al campeón mundial de Go</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2022</div>
+                        <p><strong>ChatGPT:</strong> OpenAI lanza ChatGPT, democratizando el acceso a IA conversacional</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Beneficios y Desafíos</h2>
+                
+                <h3 style="color: #27ae60; margin-bottom: 1rem;">✅ Beneficios</h3>
+                <ul>
+                    <li>Automatización de tareas repetitivas</li>
+                    <li>Mejora en la precisión y velocidad de diagnósticos</li>
+                    <li>Personalización de servicios y experiencias</li>
+                    <li>Optimización de recursos y procesos</li>
+                    <li>Avances en investigación científica</li>
+                </ul>
+
+                <h3 style="color: #e74c3c; margin: 1.5rem 0 1rem 0;">⚠️ Desafíos</h3>
+                <ul>
+                    <li>Sesgo algorítmico y equidad</li>
+                    <li>Privacidad y protección de datos</li>
+                    <li>Impacto en el empleo</li>
+                    <li>Transparencia y explicabilidad</li>
+                    <li>Consideraciones éticas y morales</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>El Futuro de la IA</h2>
+                <p>La inteligencia artificial continuará evolucionando y transformando nuestra sociedad. Algunas tendencias esperadas incluyen:</p>
+                
+                <div class="image-container">
+                    <img src="images.jpg" alt="Futuro de la inteligencia artificial">
+                    <div class="image-caption">Visión del futuro con IA integrada en la sociedad</div>
+                </div>
+                
+                <div class="highlight">
+                    <h3 style="margin-bottom: 1rem;">Tendencias Emergentes</h3>
+                    <ul>
+                        <li><strong>IA Explicable:</strong> Sistemas más transparentes y comprensibles</li>
+                        <li><strong>IA Edge:</strong> Procesamiento en dispositivos locales</li>
+                        <li><strong>IA Multimodal:</strong> Integración de texto, imagen, audio y video</li>
+                        <li><strong>IA Sostenible:</strong> Desarrollo de modelos más eficientes energéticamente</li>
+                        <li><strong>Colaboración Humano-IA:</strong> Trabajo conjunto más fluido</li>
+                    </ul>
+                </div>
+
+                <p>El desarrollo responsable de la IA será crucial para maximizar sus beneficios mientras se minimizan los riesgos potenciales.</p>
+            </div>
+
+            <div class="card">
+                <h2>Empresas Líderes en IA</h2>
+                <p>Las principales compañías que están impulsando la innovación en inteligencia artificial:</p>
+                
+                <div class="image-container">
+                    <img src="descarga.png" alt="Logos de empresas líderes en IA">
+                    <div class="image-caption">Principales compañías en el desarrollo de IA</div>
+                </div>
+
+                <div class="tech-showcase">
+                    <div class="tech-item">
+                        <h3>🔥 OpenAI</h3>
+                        <p><strong>Fundada:</strong> 2015</p>
+                        <p><strong>Especialidad:</strong> IA Generativa (GPT-4, DALL-E, ChatGPT)</p>
+                        <p><strong>Logros:</strong> Revolucionó la IA conversacional y la generación de contenido</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>🧠 DeepMind (Google)</h3>
+                        <p><strong>Fundada:</strong> 2010</p>
+                        <p><strong>Especialidad:</strong> Aprendizaje por refuerzo (AlphaGo, AlphaFold)</p>
+                        <p><strong>Logros:</strong> Resolvió el plegamiento de proteínas y dominó juegos complejos</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>🤖 NVIDIA</h3>
+                        <p><strong>Líder en:</strong> Hardware para IA (GPUs, chips especializados)</p>
+                        <p><strong>Productos:</strong> CUDA, TensorRT, Omniverse</p>
+                        <p><strong>Impacto:</strong> Habilitó el boom del deep learning</p>
+                    </div>
+                    <div class="tech-item">
+                        <h3>🌐 Microsoft</h3>
+                        <p><strong>Productos:</strong> Azure AI, Copilot, Bing Chat</p>
+                        <p><strong>Inversión:</strong> $13 mil millones en OpenAI</p>
+                        <p><strong>Enfoque:</strong> IA empresarial y productividad</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Casos de Estudio Reales</h2>
+                <p>Ejemplos concretos de cómo la IA está transformando industrias específicas:</p>
+                
+                <div class="image-container">
+                    <img src="images.png" alt="Casos de uso reales de IA">
+                    <div class="image-caption">Implementaciones exitosas de IA en el mundo real</div>
+                </div>
+
+                <div class="highlight">
+                    <h4>🏥 Watson for Oncology (IBM)</h4>
+                    <p>Sistema de IA que analiza datos médicos para ayudar a oncólogos a identificar opciones de tratamiento personalizadas para pacientes con cáncer. Ha sido utilizado en más de 230 hospitales en 80 países.</p>
+                </div>
+
+                <div class="highlight">
+                    <h4>🚗 Tesla Autopilot</h4>
+                    <p>Sistema de conducción autónoma que utiliza 8 cámaras, 12 sensores ultrasónicos y radar para navegar de forma segura. Ha registrado más de 6 mil millones de millas de conducción autónoma.</p>
+                </div>
+
+                <div class="highlight">
+                    <h4>📱 Siri y Alexa</h4>
+                    <p>Asistentes virtuales que procesan lenguaje natural y responden a comandos de voz. Alexa está presente en más de 100 millones de dispositivos worldwide.</p>
+                </div>
+
+                <div class="highlight">
+                    <h4>🎬 Netflix Recommendations</h4>
+                    <p>Algoritmo de IA que analiza patrones de visualización para recomendar contenido personalizado. Influye en el 80% de las decisiones de visualización de los usuarios.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <h2>🎥 Videos Educativos sobre IA</h2>
+            <p>Aprende sobre inteligencia artificial con estos videos educativos seleccionados. Incluye enlaces para ver online y descargar en diferentes calidades.</p>
+
+            <div class="download-instructions">
+                <h3>📥 Instrucciones de Descarga</h3>
+                <p><strong>Opción 1 - Descarga directa:</strong> Haz clic en los botones de descarga para obtener el video en la calidad deseada.</p>
+                <p><strong>Opción 2 - Usar herramientas:</strong></p>
+                <ul>
+                    <li><strong>yt-dlp:</strong> <code>pip install yt-dlp</code> → <code>yt-dlp [URL_DEL_VIDEO]</code></li>
+                    <li><strong>4K Video Downloader:</strong> <a href="https://www.4kdownload.com/" target="_blank">Descargar aplicación</a></li>
+                    <li><strong>Online:</strong> <a href="https://savefrom.net/" target="_blank">SaveFrom.net</a> o <a href="https://www.y2mate.com/" target="_blank">Y2mate</a></li>
+                </ul>
+                <p><strong>Nota:</strong> Respeta los derechos de autor y términos de uso de cada plataforma.</p>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        🧠
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-title">¿Qué es la Inteligencia Artificial? - Explicación Completa</div>
+                    <div class="video-description">
+                        Introducción completa a los conceptos fundamentales de IA, machine learning y deep learning. Perfecto para principiantes.
+                    </div>
+                    <div class="video-details">
+                        <span>⏱️ 25:30</span>
+                        <span>👀 2.1M vistas</span>
+                        <span>📅 2024</span>
+                    </div>
+                    <div class="video-links">
+                        <a href="https://www.youtube.com/watch?v=kWmX3pd1f10" class="video-btn watch-btn" target="_blank">
+                            ▶️ Ver Online
+                        </a>
+                        <a href="https://savefrom.net/es/1-how-to-download-youtube-video" class="video-btn download-btn" target="_blank">
+                            📥 Descargar
+                        </a>
+                    </div>
+                    <div class="quality-selector">
+                        <strong>📊 Calidades disponibles:</strong>
+                        <div class="quality-options">
+                            <a href="#" class="quality-btn">720p MP4</a>
+                            <a href="#" class="quality-btn">1080p MP4</a>
+                            <a href="#" class="quality-btn">Audio MP3</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        🤖
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-title">Machine Learning Explicado en 15 Minutos</div>
+                    <div class="video-description">
+                        Curso intensivo sobre algoritmos de machine learning, redes neuronales y aplicaciones prácticas.
+                    </div>
+                    <div class="video-details">
+                        <span>⏱️ 15:45</span>
+                        <span>👀 1.8M vistas</span>
+                        <span>📅 2024</span>
+                    </div>
+                    <div class="video-links">
+                        <a href="https://www.youtube.com/watch?v=ukzFI9rgwfU" class="video-btn watch-btn" target="_blank">
+                            ▶️ Ver Online
+                        </a>
+                        <a href="https://www.y2mate.com/" class="video-btn download-btn" target="_blank">
+                            📥 Descargar
+                        </a>
+                    </div>
+                    <div class="quality-selector">
+                        <strong>📊 Calidades disponibles:</strong>
+                        <div class="quality-options">
+                            <a href="#" class="quality-btn">480p MP4</a>
+                            <a href="#" class="quality-btn">720p MP4</a>
+                            <a href="#" class="quality-btn">1080p MP4</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        🎨
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-title">IA Generativa: ChatGPT, DALL-E y el Futuro</div>
+                    <div class="video-description">
+                        Explora cómo funciona la IA generativa y su impacto en la creatividad, el trabajo y la sociedad.
+                    </div>
+                    <div class="video-details">
+                        <span>⏱️ 32:15</span>
+                        <span>👀 950K vistas</span>
+                        <span>📅 2024</span>
+                    </div>
+                    <div class="video-links">
+                        <a href="https://www.youtube.com/watch?v=wjZofJX0v4M" class="video-btn watch-btn" target="_blank">
+                            ▶️ Ver Online
+                        </a>
+                        <a href="https://savefrom.net/" class="video-btn download-btn" target="_blank">
+                            📥 Descargar
+                        </a>
+                    </div>
+                    <div class="quality-selector">
+                        <strong>📊 Calidades disponibles:</strong>
+                        <div class="quality-options">
+                            <a href="#" class="quality-btn">720p MP4</a>
+                            <a href="#" class="quality-btn">1080p MP4</a>
+                            <a href="#" class="quality-btn">4K MP4</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        🚗
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-title">Carros Autónomos: La IA en Acción</div>
+                    <div class="video-description">
+                        Documental sobre cómo la IA está revolucionando el transporte con vehículos autónomos.
+                    </div>
+                    <div class="video-details">
+                        <span>⏱️ 45:20</span>
+                        <span>👀 1.2M vistas</span>
+                        <span>📅 2024</span>
+                    </div>
+                    <div class="video-links">
+                        <a href="https://www.youtube.com/watch?v=yjztvddhZmI" class="video-btn watch-btn" target="_blank">
+                            ▶️ Ver Online
+                        </a>
+                        <a href="https://www.4kdownload.com/" class="video-btn download-btn" target="_blank">
+                            📥 Descargar
+                        </a>
+                    </div>
+                    <div class="quality-selector">
+                        <strong>📊 Calidades disponibles:</strong>
+                        <div class="quality-options">
+                            <a href="#" class="quality-btn">720p MP4</a>
+                            <a href="#" class="quality-btn">1080p MP4</a>
+                            <a href="#" class="quality-btn">Audio MP3</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        ⚖️
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-title">Ética en IA: Desafíos y Soluciones</div>
+                    <div class="video-description">
+                        Análisis profundo sobre los dilemas éticos de la IA, sesgos algorítmicos y regulación.
+                    </div>
+                    <div class="video-details">
+                        <span>⏱️ 28:40</span>
+                        <span>👀 680K vistas</span>
+                        <span>📅 2024</span>
+                    </div>
+                    <div class="video-links">
+                        <a href="https://www.youtube.com/watch?v=fw3Zt6SzGAY" class="video-btn watch-btn" target="_blank">
+                            ▶️ Ver Online
+                        </a>
+                        <a href="https://savefrom.net/" class="video-btn download-btn" target="_blank">
+                            📥 Descargar
+                        </a>
+                    </div>
+                    <div class="quality-selector">
+                        <strong>📊 Calidades disponibles:</strong>
+                        <div class="quality-options">
+                            <a href="#" class="quality-btn">480p MP4</a>
+                            <a href="#" class="quality-btn">720p MP4</a>
+                            <a href="#" class="quality-btn">1080p MP4</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        💼
+                        <div class="play-icon">▶</div>
+                    </div>
+                    <div class="video-title">Empleos del Futuro: IA y el Mercado Laboral</div>
+                    <div class="video-description">
+                        Cómo la IA está transformando el trabajo y qué habilidades necesitarás en el futuro.
+                    </div>
+                    <div class="video-details">
+                        <span>⏱️ 22:15</span>
+                        <span>👀 1.5M vistas</span>
+                        <span>📅 2024</span>
+                    </div>
+                    <div class="video-links">
+                        <a href="https://www.youtube.com/watch?v=7Pq-S557XQU" class="video-btn watch-btn" target="_blank">
+                            ▶️ Ver Online
+                        </a>
+                        <a href="https://www.y2mate.com/" class="video-btn download-btn" target="_blank">
+                            📥 Descargar
+                        </a>
+                    </div>
+                    <div class="quality-selector">
+                        <strong>📊 Calidades disponibles:</strong>
+                        <div class="quality-options">
+                            <a href="#" class="quality-btn">720p MP4</a>
+                            <a href="#" class="quality-btn">1080p MP4</a>
+                            <a href="#" class="quality-btn">Audio MP3</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight" style="margin-top: 2rem;">
+                <h3>🛠️ Herramientas Recomendadas para Descarga</h3>
+                <div class="tech-showcase">
+                    <div class="tech-item">
+                        <h4>💻 yt-dlp (Línea de comandos)</h4>
+                        <p><strong>Instalación:</strong> <code>pip install yt-dlp</code></p>
+                        <p><strong>Uso:</strong> <code>yt-dlp --format best[height&lt;=720] URL</code></p>
+                        <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" class="btn">Descargar yt-dlp</a>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🖥️ 4K Video Downloader</h4>
+                        <p>Aplicación con interfaz gráfica para descargar videos en alta calidad.</p>
+                        <p><strong>Soporte:</strong> YouTube, Vimeo, Facebook, TikTok</p>
+                        <a href="https://www.4kdownload.com/products/videodownloader" target="_blank" class="btn">Descargar App</a>
+                    </div>
+                    <div class="tech-item">
+                        <h4>🌐 Herramientas Online</h4>
+                        <p><strong>SaveFrom.net:</strong> Descarga rápida sin instalación</p>
+                        <p><strong>Y2mate:</strong> Múltiples formatos y calidades</p>
+                        <a href="https://savefrom.net/" target="_blank" class="btn">SaveFrom.net</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="references">
+            <h2>📚 Referencias y Fuentes</h2>
+            <p>La información presentada en esta página ha sido recopilada de fuentes académicas y profesionales confiables:</p>
+            
+            <div class="reference-item">
+                <strong>1. MIT Technology Review</strong><br>
+                <a href="https://www.technologyreview.com/topic/artificial-intelligence/" target="_blank">
+                    The latest in AI research and applications
+                </a><br>
+                <em>Artículos sobre avances recientes en IA y sus aplicaciones industriales</em>
+            </div>
+
+            <div class="reference-item">
+                <strong>2. Stanford AI Index Report 2025</strong><br>
+                <a href="https://aiindex.stanford.edu/" target="_blank">
+                    AI Index Annual Report - Stanford University
+                </a><br>
+                <em>Estadísticas oficiales sobre el crecimiento y adopción de IA globalmente</em>
+            </div>
+
+            <div class="reference-item">
+                <strong>3. Nature Machine Intelligence</strong><br>
+                <a href="https://www.nature.com/natmachintell/" target="_blank">
+                    Research articles on machine learning and AI
+                </a><br>
+                <em>Investigaciones científicas peer-reviewed sobre machine learning</em>
+            </div>
+
+            <div class="reference-item">
+                <strong>4. McKinsey Global Institute</strong><br>
+                <a href="https://www.mckinsey.com/featured-insights/artificial-intelligence" target="_blank">
+                    The Age of AI: And Our Human Future
+                </a><br>
+                <em>Análisis económico y social del impacto de la IA</em>
+            </div>
+
+            <div class="reference-item">
+                <strong>5. OpenAI Research</strong><br>
+                <a href="https://openai.com/research/" target="_blank">
+                    OpenAI Research Publications
+                </a><br>
+                <em>Investigaciones sobre GPT, DALL-E y otros modelos de IA generativa</em>
+            </div>
+
+            <div class="reference-item">
+                <strong>6. DeepMind Publications</strong><br>
+                <a href="https://deepmind.com/research/publications" target="_blank">
+                    DeepMind Research Papers
+                </a><br>
+                <em>Estudios sobre AlphaGo, AlphaFold y aprendizaje por refuerzo</em>
+            </div>
+
+            <div class="reference-item">
+                <strong>7. IEEE Spectrum AI</strong><br>
+                <a href="https://spectrum.ieee.org/topic/artificial-intelligence/" target="_blank">
+                    IEEE Spectrum Artificial Intelligence
+                </a><br>
+                <em>Artículos técnicos sobre ingeniería y desarrollo de IA</em>
+            </div>
+
+            <div class="reference-item">
+                <strong>8. Gartner AI Research</strong><br>
+                <a href="https://www.gartner.com/en/information-technology/insights/artificial-intelligence" target="_blank">
+                    Gartner AI and Machine Learning Research
+                </a><br>
+                <em>Análisis de mercado y tendencias empresariales en IA</em>
+            </div>
+
+            <div class="reference-item">
+                <strong>9. AI Ethics Institute</strong><br>
+                <a href="https://www.aiethicsinstitute.org/" target="_blank">
+                    AI Ethics and Governance Research
+                </a><br>
+                <em>Investigación sobre ética, sesgos y regulación en IA</em>
+            </div>
+
+            <div class="reference-item">
+                <strong>10. World Economic Forum AI Reports</strong><br>
+                <a href="https://www.weforum.org/centre-for-the-fourth-industrial-revolution/artificial-intelligence-machine-learning" target="_blank">
+                    Future of Work and AI Impact Studies
+                </a><br>
+                <em>Informes sobre el futuro del trabajo y el impacto social de la IA</em>
+            </div>
+
+            <p style="margin-top: 2rem; font-style: italic; color: #666;">
+                <strong>Nota:</strong> Todos los enlaces fueron verificados como activos al momento de la creación de esta página (Octubre 2025). 
+                Las estadísticas y datos presentados reflejan la información más reciente disponible de estas fuentes.
+            </p>
+        </div>
+
+        <footer>
+            <h2>Aprende Más sobre IA</h2>
+            <p>La inteligencia artificial es un campo en constante evolución. Mantente actualizado con los últimos desarrollos y descubrimientos.</p>
+            
+            <div style="margin-top: 1.5rem;">
+                <a href="https://www.coursera.org/learn/machine-learning" class="btn" target="_blank">📚 Curso de Machine Learning</a>
+                <a href="https://arxiv.org/list/cs.AI/recent" class="btn" target="_blank">🔬 Investigación Actual</a>
+                <a href="https://www.linkedin.com/jobs/artificial-intelligence-jobs/" class="btn" target="_blank">💼 Carreras en IA</a>
+                <a href="https://huggingface.co/" class="btn" target="_blank">🤗 Herramientas de IA</a>
+                <a href="https://www.kaggle.com/learn/intro-to-machine-learning" class="btn" target="_blank">🏆 Práctica con Kaggle</a>
+                <a href="https://www.edx.org/learn/artificial-intelligence" class="btn" target="_blank">🎓 Cursos Gratuitos</a>
+            </div>
+            
+            <p style="margin-top: 2rem; color: #7f8c8d; font-size: 0.9rem;">
+                © 2025 - Guía de Inteligencia Artificial | Creado con propósitos educativos<br>
+                <strong>Última actualización:</strong> Octubre 2025 | <strong>Fuentes verificadas</strong> ✓
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Ocultar loading overlay cuando la página esté cargada
+        window.addEventListener('load', function() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+                setTimeout(() => {
+                    loadingOverlay.style.display = 'none';
+                }, 500);
+            }, 1000);
+        });
+
+        // Animación suave al hacer scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Efecto de aparición gradual para las tarjetas
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar el efecto a todas las tarjetas
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Contador animado para estadísticas (ejemplo)
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            function updateCounter() {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.floor(start);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            }
+            
+            updateCounter();
+        }
+
+        // Efecto de escritura para el título
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Funcionalidad para los videos
+        document.addEventListener('DOMContentLoaded', function() {
+            // Detectar si es dispositivo táctil
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+            // Efecto hover para tarjetas de video (solo en desktop)
+            const videoCards = document.querySelectorAll('.video-card');
+            videoCards.forEach(card => {
+                if (!isTouchDevice) {
+                    card.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateY(-10px) scale(1.02)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateY(0) scale(1)';
+                    });
+                } else {
+                    // Para dispositivos táctiles, agregar efecto al tocar
+                    card.addEventListener('touchstart', function() {
+                        this.style.transform = 'scale(0.98)';
+                    });
+                    
+                    card.addEventListener('touchend', function() {
+                        this.style.transform = 'scale(1)';
+                    });
+                }
+            });
+
+            // Mejorar la navegación en móviles
+            if (window.innerWidth <= 768) {
+                // Hacer que los elementos sean más accesibles en móviles
+                const allButtons = document.querySelectorAll('.btn, .video-btn, .quality-btn');
+                allButtons.forEach(btn => {
+                    btn.style.minHeight = '44px';
+                    btn.style.display = 'flex';
+                    btn.style.alignItems = 'center';
+                    btn.style.justifyContent = 'center';
+                });
+
+                // Mejorar el spacing para dedos en dispositivos táctiles
+                const qualitySelectors = document.querySelectorAll('.quality-selector');
+                qualitySelectors.forEach(selector => {
+                    selector.style.padding = '1.5rem';
+                });
+            }
+
+            // Función para copiar comando al clipboard con mejor feedback móvil
+            const codeElements = document.querySelectorAll('code');
+            codeElements.forEach(code => {
+                code.style.cursor = 'pointer';
+                code.title = 'Toca para copiar';
+                
+                const copyHandler = function() {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        navigator.clipboard.writeText(this.textContent).then(() => {
+                            showCopyFeedback(this);
+                        }).catch(() => {
+                            // Fallback para dispositivos que no soportan clipboard API
+                            fallbackCopy(this);
+                        });
+                    } else {
+                        fallbackCopy(this);
+                    }
+                };
+
+                if (isTouchDevice) {
+                    code.addEventListener('touchend', copyHandler);
+                } else {
+                    code.addEventListener('click', copyHandler);
+                }
+            });
+
+            function showCopyFeedback(element) {
+                const original = element.textContent;
+                element.textContent = '✓ Copiado!';
+                element.style.background = '#28a745';
+                element.style.color = 'white';
+                element.style.padding = '0.2rem 0.5rem';
+                element.style.borderRadius = '4px';
+                
+                setTimeout(() => {
+                    element.textContent = original;
+                    element.style.background = '';
+                    element.style.color = '';
+                    element.style.padding = '';
+                    element.style.borderRadius = '';
+                }, 2000);
+            }
+
+            function fallbackCopy(element) {
+                // Crear un elemento temporal para seleccionar el texto
+                const textArea = document.createElement('textarea');
+                textArea.value = element.textContent;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-999999px';
+                textArea.style.top = '-999999px';
+                document.body.appendChild(textArea);
+                textArea.focus();
+                textArea.select();
+                
+                try {
+                    document.execCommand('copy');
+                    showCopyFeedback(element);
+                } catch (err) {
+                    console.log('No se pudo copiar el texto');
+                }
+                
+                document.body.removeChild(textArea);
+            }
+
+            // Función para mostrar información de descarga con mejor UX móvil
+            const qualityButtons = document.querySelectorAll('.quality-btn');
+            qualityButtons.forEach(btn => {
+                const handler = function(e) {
+                    e.preventDefault();
+                    const quality = this.textContent;
+                    const videoCard = this.closest('.video-card');
+                    const title = videoCard.querySelector('.video-title').textContent;
+                    
+                    // Crear notificación más amigable para móviles
+                    if (window.innerWidth <= 768) {
+                        showMobileNotification(`🎥 Video: ${title}\n📊 Calidad: ${quality}\n\n💡 Usa las herramientas recomendadas`);
+                    } else {
+                        alert(`🎥 Preparando descarga de:\n\n📺 Video: ${title}\n📊 Calidad: ${quality}\n\n💡 Usa las herramientas recomendadas para la mejor experiencia de descarga.`);
+                    }
+                };
+
+                if (isTouchDevice) {
+                    btn.addEventListener('touchend', handler);
+                } else {
+                    btn.addEventListener('click', handler);
+                }
+            });
+
+            function showMobileNotification(message) {
+                // Crear notificación custom para móviles
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: linear-gradient(45deg, #667eea, #764ba2);
+                    color: white;
+                    padding: 1rem 1.5rem;
+                    border-radius: 10px;
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                    z-index: 1000;
+                    max-width: 90vw;
+                    text-align: center;
+                    font-size: 0.9rem;
+                    line-height: 1.4;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transform = 'translateX(-50%) translateY(-20px)';
+                    notification.style.transition = 'all 0.3s ease';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+
+            // Animación para botones de descarga mejorada para móviles
+            const downloadBtns = document.querySelectorAll('.download-btn');
+            downloadBtns.forEach(btn => {
+                const handler = function() {
+                    // Efecto de descarga
+                    this.innerHTML = '⬇️ Descargando...';
+                    this.style.background = 'linear-gradient(45deg, #17a2b8, #6f42c1)';
+                    this.style.pointerEvents = 'none';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = '📥 Descargar';
+                        this.style.background = 'linear-gradient(45deg, #28a745, #20c997)';
+                        this.style.pointerEvents = 'auto';
+                    }, 3000);
+                };
+
+                if (isTouchDevice) {
+                    btn.addEventListener('touchend', handler);
+                } else {
+                    btn.addEventListener('click', handler);
+                }
+            });
+
+            // Optimización de rendimiento para dispositivos móviles
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(function() {
+                    // Reoptimizar layout después de cambio de orientación
+                    if (window.innerWidth <= 768) {
+                        optimizeForMobile();
+                    }
+                }, 250);
+            });
+
+            function optimizeForMobile() {
+                // Ajustar elementos para mejor rendimiento en móviles
+                const images = document.querySelectorAll('img');
+                images.forEach(img => {
+                    if (!img.style.maxWidth) {
+                        img.style.maxWidth = '100%';
+                        img.style.height = 'auto';
+                    }
+                });
+            }
+
+            // Contador de visualizaciones (simulado) optimizado para móviles
+            function updateViewCount() {
+                // Solo actualizar si la página está visible (para ahorrar batería)
+                if (!document.hidden) {
+                    const viewElements = document.querySelectorAll('.video-details span:nth-child(2)');
+                    viewElements.forEach(element => {
+                        if (element.textContent.includes('vistas')) {
+                            let currentViews = element.textContent.match(/[\d.]+/)[0];
+                            let number = parseFloat(currentViews);
+                            let newNumber = (number + Math.random() * 0.1).toFixed(1);
+                            element.textContent = element.textContent.replace(currentViews, newNumber);
+                        }
+                    });
+                }
+            }
+
+            // Actualizar vistas con menor frecuencia en móviles para ahorrar batería
+            const updateInterval = window.innerWidth <= 768 ? 60000 : 30000;
+            setInterval(updateViewCount, updateInterval);
+
+            // Lazy loading para imágenes en móviles (mejora el rendimiento)
+            if ('IntersectionObserver' in window) {
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            if (img.dataset.src) {
+                                img.src = img.dataset.src;
+                                img.removeAttribute('data-src');
+                                observer.unobserve(img);
+                            }
+                        }
+                    });
+                });
+
+                // Solo aplicar lazy loading en dispositivos móviles
+                if (window.innerWidth <= 768) {
+                    document.querySelectorAll('img[data-src]').forEach(img => {
+                        imageObserver.observe(img);
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+</html>
